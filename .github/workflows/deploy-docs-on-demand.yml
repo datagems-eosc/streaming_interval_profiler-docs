@@ -37,7 +37,8 @@ jobs:
           git config user.email "datagems-ci[bot]@datagems.eu"
 
       - name: Fetch existing gh-pages branch
-        run: git fetch origin gh-pages:gh-pages
+        # Tolerate the first run, when gh-pages does not exist yet (mike creates it).
+        run: git fetch origin gh-pages:gh-pages || true
 
       - name: Publish docs
         run: |
